@@ -20,10 +20,11 @@ android {
     // A fixed key, so each new APK installs over the old one and keeps your progress.
     signingConfigs {
         release {
-            storeFile file('biblejourney.keystore')
-            storePassword 'biblejourney'
-            keyAlias 'biblejourney'
-            keyPassword 'biblejourney'
+            // The key and passwords come from GitHub Secrets (the workflow puts the key at app/release.jks).
+            storeFile file('release.jks')
+            storePassword System.getenv('KEYSTORE_PASSWORD')
+            keyAlias System.getenv('KEY_ALIAS')
+            keyPassword System.getenv('KEY_PASSWORD')
         }
     }
 

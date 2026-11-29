@@ -66,4 +66,4 @@ Security rules in use (Firebase console → Realtime Database → Rules):
 Anyone with a group's code can see that group's progress; nobody can list all groups. Only reading progress is shared (name, chapters, streak), never recordings.
 
 ## Updating
-Edit `index.html` and commit. A new APK builds automatically. It's signed with the same key (`android/app/biblejourney.keystore`), so it installs over the old one and keeps your progress. Don't delete or replace that keystore.
+Edit `index.html` and commit. A new APK builds automatically. It's signed with the same key (kept in the 4 `ANDROID_…` secrets in **Settings → Secrets and variables → Actions**, never in the repo), so it installs over the old one and keeps your progress. Keep a backup of the secrets file and don't replace those secrets.
